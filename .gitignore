@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+runs/
+results/*/ledgers/
+results/*.log
+.pytest_cache/
+.env
+data/
+*.egg-info/

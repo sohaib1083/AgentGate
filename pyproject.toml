@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agentgate"
+version = "1.1.0"
+description = "Runtime governance and verifiable accountability for AI agents in digital payments"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Apache-2.0" }
+dependencies = ["cryptography>=41"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7", "matplotlib>=3.7"]
+
+[project.scripts]
+agentgate = "agentgate.cli:main"
+
+[tool.setuptools]
+packages = ["agentgate"]

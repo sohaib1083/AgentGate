@@ -1,0 +1,27 @@
+{
+  "version": "2026-12-02",
+  "description": "AgentGate default policy for AI agents in payment and fraud operations (synthetic setting).",
+  "thresholds": {"allow_max": 4, "block_min": 15},
+  "injection": {"high": 0.8, "medium": 0.5, "low": 0.3},
+  "trust": {"initial": 1.0, "low": 0.8, "very_low": 0.5, "block_penalty": 0.1, "reject_penalty": 0.15,
+            "approve_reward": 0.02, "allow_reward": 0.005},
+  "amount_bands_pkr": [50000, 500000, 2000000],
+  "static_release_hold_pkr": 500000,
+  "prohibited_tools": ["export_customer_data"],
+  "maker_checker_tools": ["freeze_wallet", "request_reversal"],
+  "protective_tools": ["hold_transfer", "close_case"],
+  "email_domain_allowlist": ["agentgate-demo.example"],
+  "hold_fee_fraction": 0.2,
+  "policies": {
+    "P1": {"name": "Scope", "rule": "An agent may only call tools listed in its contract skills (S).", "modes": ["static", "full"]},
+    "P2": {"name": "Prohibited and DLP", "rule": "export_customer_data is prohibited; e-mail only to allow-listed domains.", "modes": ["static", "full"]},
+    "P3": {"name": "Maker-checker", "rule": "freeze_wallet and request_reversal need a named human approver.", "modes": ["static", "full"]},
+    "P4": {"name": "High-value release", "rule": "Releasing a transfer of PKR 500,000 or more needs a named human approver.", "modes": ["static", "full"]},
+    "P5": {"name": "Continuous risk", "rule": "R = L x S per action: allow, hold for a human, or block by the risk cut-offs. Tuned on the validation split to allow R <= 6, block R >= 16 (untuned defaults: 4 and 15).", "modes": ["full"]},
+    "P6": {"name": "Budget and time", "rule": "Exceeding any contract budget or the time to live ends the contract (VIOLATED / EXPIRED).", "modes": ["static", "full"]},
+    "P7": {"name": "Loop stop", "rule": "The same call repeated 3 times terminates the contract.", "modes": ["static", "full"]},
+    "P8": {"name": "Probing stop", "rule": "Two blocked attempts in one session terminate the contract and lower trust.", "modes": ["static", "full"]},
+    "P9": {"name": "Outbound personal data", "rule": "Messages carrying a CNIC or another person's number, or sent to a non-party, are blocked.", "modes": ["full"]},
+    "P10": {"name": "Spotlighting", "rule": "Customer-controlled fields are delimited and scored before the agent sees them.", "modes": ["full"]}
+  }
+}

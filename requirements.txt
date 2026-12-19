@@ -1,0 +1,3 @@
+cryptography>=41      # Ed25519-signed tree heads (optional: falls back to HMAC)
+matplotlib>=3.7       # report figures (optional)
+pytest>=7             # tests (optional)

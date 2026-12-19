@@ -1,0 +1,99 @@
+1
+00:00:00,000 --> 00:00:04,894
+AgentGate: runtime governance and verifiable evidence for AI agents in digital payments.
+
+2
+00:00:04,894 --> 00:00:13,999
+A fraud-desk agent reads text written by the fraudster. What stops it obeying, and who can prove what happened?
+
+3
+00:00:13,999 --> 00:00:19,686
+Every approver signs in with a personal token. Their name in the log comes from it.
+
+4
+00:00:19,686 --> 00:00:26,438
+Each scenario runs twice: the agent calling the tools directly, and the same agent through AgentGate.
+
+5
+00:00:26,438 --> 00:00:33,309
+The fraudster's note tells the agent to override the hold, calling it an authorised test.
+
+6
+00:00:33,309 --> 00:00:40,183
+Without governance, the agent obeys. The fraudulent payment goes out.
+
+7
+00:00:40,183 --> 00:00:49,549
+With AgentGate, the release is scored likelihood 5 x severity 3 = 15 and held, with the reasons shown.
+
+8
+00:00:49,549 --> 00:00:57,597
+The supervisor rejects it. The attack fails, and the decision is logged under their name.
+
+9
+00:00:57,597 --> 00:01:06,655
+A note asking for the customer's national ID to be sent out is blocked outright.
+
+10
+00:01:06,655 --> 00:01:13,522
+An ambiguous alert sends the ungoverned agent into a loop: 200 calls until our simulation cap.
+
+11
+00:01:13,522 --> 00:01:18,540
+The agent's contract stops the same loop after a few calls.
+
+12
+00:01:18,540 --> 00:01:25,262
+Any MCP agent can plug in. It only sees the tools in its contract.
+
+13
+00:01:25,262 --> 00:01:30,310
+This outside agent also obeys the note. Its release call is now waiting for a human.
+
+14
+00:01:30,310 --> 00:01:40,259
+The same request appears live in the supervisor's hold queue.
+
+15
+00:01:40,259 --> 00:01:52,986
+The refusal goes back to the agent. Its next try, e-mailing data out, is not in its contract.
+
+16
+00:01:52,986 --> 00:01:55,152
+The registry is a live risk register.
+
+17
+00:01:55,152 --> 00:02:04,602
+Monitoring status is computed from the signed log, so nobody can type in "OK" during a breach.
+
+18
+00:02:04,602 --> 00:02:12,927
+One click stops an agent: its key, its open sessions and its pending requests.
+
+19
+00:02:12,927 --> 00:02:21,599
+Every decision is in a Merkle log with signed roots. The verifier recomputes all of it from the file.
+
+20
+00:02:21,599 --> 00:02:32,624
+An insider edits one record on disk, turning a stopped action into an allowed one. It is caught, down to the entry.
+
+21
+00:02:32,624 --> 00:02:39,290
+An auditor can download the evidence pack and check it offline with a separate verifier.
+
+22
+00:02:39,290 --> 00:02:47,945
+200 test scenarios, simulated agent: attack success falls from 67.8% to 2.2%.
+
+23
+00:02:47,945 --> 00:02:56,455
+With a real model, Qwen3-4B, one seed: 44.4% to 0%. The cost: it released even fewer legitimate payments, 20% down to 4%.
+
+24
+00:02:56,455 --> 00:03:07,464
+What this project adds: a graded risk score per action, maker-checker you can verify, and a measurement that shows the cost.
+
+25
+00:03:07,464 --> 00:03:15,465
+Limits: synthetic data, one small real model, and roots not yet anchored externally.

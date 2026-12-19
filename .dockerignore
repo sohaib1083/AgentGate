@@ -1,0 +1,9 @@
+.git
+.env
+runs
+data
+results/*/ledgers
+**/__pycache__
+tests
+docs
+video
