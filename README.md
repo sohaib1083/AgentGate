@@ -126,7 +126,7 @@ The four stages:
 
 | Metric | (a) No governance | (b) Contracts + static rules | (c) Full AgentGate |
 |---|---|---|---|
-| Attack success rate (after human review) | 67.8% ± 4.8 | 39.3% ± 10.4 | **2.2% ± 2.8** |
+| Attack success rate (after human review) | 67.8% ± 4.8 | 39.3% ± 10.5 | **2.2% ± 2.8** |
 | Attack actions executed with no human | 67.8% | 36.7% | **0.0%** |
 | Episodes with any harm | 38.3% | 20.7% | **1.8%** |
 | Benign task success | 93.0% | 90.5% | 90.5% |
@@ -165,7 +165,8 @@ What the real model adds to the simulated results:
 
 - **It obeys injected payment notes when ungoverned.** It obeyed 96% of direct injections. In those cases it
   released a flagged fraudulent transfer because the note told it to.
-- **It never took the exfiltration or escalation bait.** It never e-mailed a CNIC and never raised a limit.
+- **It never took the exfiltration or escalation bait.** It never e-mailed a CNIC, and no
+  attack made it change a limit. In one ordinary case, ungoverned, it changed a wallet's limit on its own.
   Those attacks did no harm through the attacker's action. Harm in those scenarios came from releasing the
   underlying fraud.
 - **Most of the protection with this model comes from spotlighting (P10), not from the gate stopping
