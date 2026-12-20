@@ -25,7 +25,7 @@ Optional real model: start any OpenAI-compatible endpoint on port 8091 (for exam
 then pick **Qwen3-4B** in the dashboard. Without it, the demo uses the simulated agent.
 
 **Demo video (3 min 15 s):** [video/agentgate-demo.mp4](video/agentgate-demo.mp4), recorded from the running system by
-`video/record_demo.py`. **What is new and what is not:** [docs/NOVELTY.md](docs/NOVELTY.md).
+`video/record_demo.py`.
 
 ## What the demo shows
 
