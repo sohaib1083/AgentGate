@@ -230,7 +230,7 @@ Protocol:
 | `agentgate/api.py`, `store.py`, `registry.py` | v1 API, SQLite store of agents and approvers, risk register |
 | `agentgate/mcp_server.py`, `sdk.py`, `cli.py` | MCP server, Python client, command line |
 | `video/` | Demo video, captions, narration cues and the script that records it |
-| `docs/` | Presenter script, methodology, novelty notes, market landscape, screenshots |
+| `docs/` | Presenter script, methodology, market landscape, screenshots |
 
 ## Limitations
 
